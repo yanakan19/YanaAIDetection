@@ -1,5 +1,5 @@
 ---
-name: humanize-to-90
+name: YanaAIDetection
 description: Take any piece of text, run it through the YanaAIDetection 3-stage pipeline (Wikipedia lexicon filter, soft stylistic self-check, hard statistical detector), and iteratively rewrite it until the combined human-writing confidence score is above 90%. Use when the user pastes text and asks to "humanize this", "make this pass AI detection", "get this above 90", or "fix this until it doesn't read as AI-written".
 ---
 
