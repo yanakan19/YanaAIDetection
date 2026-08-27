@@ -1,0 +1,14 @@
+{
+  "stage_weights": {
+    "stage1": 0.25,
+    "stage2": 0.30,
+    "stage3": 0.45
+  },
+  "bands": [
+    [95, "Very Low"],
+    [90, "Low"],
+    [80, "Moderate"],
+    [70, "Elevated"],
+    [0, "High"]
+  ]
+}

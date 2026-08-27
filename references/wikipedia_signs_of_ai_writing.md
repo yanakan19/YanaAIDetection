@@ -84,3 +84,38 @@ community-edited and evolves as model behaviour shifts (the essay itself notes "
 heavily overused in 2023 to early 2024 but declined sharply through 2025 as models were
 retrained away from it) — re-check the source page periodically and update
 `ai_detector/stage1_lexicon.py`'s lists to match; do not treat this file as permanently fixed.
+
+### Refresh workflow (offline, human-curated)
+
+`references/refresh_lexicon.py` is an optional maintenance helper for this re-check. It is
+**offline-only and does nothing at import** — the detector never imports it, and it makes no
+network calls. The update loop is:
+
+1. Save the current essay body from `en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing`
+   (browser "Save as", or copy-paste the article text) into a local file — either one of the
+   default paths the script lists (e.g. `references/wikipedia_signs_of_ai_writing_essay.txt`)
+   or any path you pass with `--essay`. That local copy is **not committed**; it is your
+   working input.
+2. Run `python3 references/refresh_lexicon.py` (add `--json` for machine-readable output). It
+   extracts backtick-/quote-/wiki-markup-quoted candidate single words and phrases from your
+   local copy and prints them, split into single-word vs phrase buckets.
+3. **Curate by hand.** The script only *suggests*; a human decides which candidates belong in
+   which category (`_OVERUSED_WORDS`, `_SOFT_OVERUSED_WORDS`, `_GRANDEUR_NOUNS`,
+   `_STOCK_PHRASES`, `_SELF_PRAISE_ADJECTIVES`) and which are too common to include (e.g.
+   `key`, `robust`, `valuable` go to the low-weight `_SOFT_OVERUSED_WORDS` bucket, which is
+   further dampened in technical context, precisely because they occur in honest prose).
+4. Update `ai_detector/stage1_lexicon.py`'s lists and this file's category sections together,
+   so the source doc and the code stay in step.
+
+If no local essay copy is present, the script prints how to provide one and exits cleanly
+(0) — it is a no-op, never a failure, so it is safe to keep in the repo permanently.
+
+## Update policy
+
+- **Cadence:** re-check the essay roughly quarterly, or whenever a new model generation
+  visibly shifts the tells (a word the essay demotes should be demoted here too).
+- **Curation stays human:** never auto-write the detector from the essay; run the helper,
+  read the diff, decide category and weight per term.
+- **Precision over recall for common words:** a term that also appears frequently in ordinary
+  or technical writing belongs in `_SOFT_OVERUSED_WORDS` (low weight, technical-dampened), or
+  not at all — one false flag on a real expert's prose costs more than one missed tell.
