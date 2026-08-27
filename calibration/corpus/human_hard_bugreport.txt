@@ -1,0 +1,7 @@
+The crash happens when the upload worker retries a chunk that has already been
+committed. On the second attempt the offset is read from the stale manifest, so the write
+lands past the end of the buffer and the process aborts. I can reproduce it by throttling the
+connection to about 50 kilobits and cancelling mid-upload, then resuming. It does not happen
+on fast connections because the retry path is never taken. A quick fix is to re-read the
+manifest before each retry, but that adds a round trip. A better fix is to make the commit
+idempotent so a duplicate write is a no-op.

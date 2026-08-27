@@ -1,0 +1,285 @@
+{
+  "schema": "yanaaidetection-corpus-v1",
+  "samples": [
+    {
+      "file": "human_pd_austen.txt",
+      "label": "human",
+      "source": "Jane Austen, Pride and Prejudice (1813), public domain",
+      "notes": "Classic literary opening; ironic, varied sentence rhythm.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_dickens.txt",
+      "label": "human",
+      "source": "Charles Dickens, A Tale of Two Cities (1859), public domain",
+      "notes": "Famous antithesis-driven opening; deliberate repetition by a human master.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_twain.txt",
+      "label": "human",
+      "source": "Mark Twain, Adventures of Huckleberry Finn (1884), public domain",
+      "notes": "First-person vernacular; colloquial and irregular.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_melville.txt",
+      "label": "human",
+      "source": "Herman Melville, Moby-Dick (1851), public domain",
+      "notes": "Reflective first-person; long clauses balanced by short.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_thoreau.txt",
+      "label": "human",
+      "source": "Henry David Thoreau, Walden (1854), public domain",
+      "notes": "Reflective essay prose; concrete and specific.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_douglass.txt",
+      "label": "human",
+      "source": "Frederick Douglass, Narrative of the Life (1845), public domain",
+      "notes": "Plain, direct autobiographical prose.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_shelley.txt",
+      "label": "human",
+      "source": "Mary Shelley, Frankenstein (1818), public domain",
+      "notes": "Epistolary; enthusiastic first person.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_doyle.txt",
+      "label": "human",
+      "source": "Arthur Conan Doyle, A Scandal in Bohemia (1891), public domain",
+      "notes": "Narrative first person; measured and specific.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_lincoln.txt",
+      "label": "human",
+      "source": "Abraham Lincoln, Gettysburg Address (1863), public domain",
+      "notes": "Historic speech; cadenced but human oratory.",
+      "hard_case": false
+    },
+    {
+      "file": "human_pd_bronte.txt",
+      "label": "human",
+      "source": "Charlotte Bronte, Jane Eyre (1847), public domain",
+      "notes": "Descriptive first person; concrete weather detail.",
+      "hard_case": false
+    },
+    {
+      "file": "human_note_bike.txt",
+      "label": "human",
+      "source": "Original informal personal note (author-written for corpus).",
+      "notes": "Casual, concrete, first person; specific objects and actions.",
+      "hard_case": false
+    },
+    {
+      "file": "human_email_friend.txt",
+      "label": "human",
+      "source": "Original informal email (author-written for corpus).",
+      "notes": "Chatty message to a friend; short and long sentences mixed.",
+      "hard_case": false
+    },
+    {
+      "file": "human_reddit_rant.txt",
+      "label": "human",
+      "source": "Original forum-style post (author-written for corpus).",
+      "notes": "Opinionated informal rant; sentence fragments and asides.",
+      "hard_case": false
+    },
+    {
+      "file": "human_diary.txt",
+      "label": "human",
+      "source": "Original personal diary entry (author-written for corpus).",
+      "notes": "Reflective personal writing; specific and grounded.",
+      "hard_case": false
+    },
+    {
+      "file": "human_hard_bugreport.txt",
+      "label": "human",
+      "source": "Original developer bug report (author-written for corpus).",
+      "notes": "HARD: dry technical human prose, low burstiness, few proper nouns.",
+      "hard_case": true
+    },
+    {
+      "file": "human_hard_dbnotes.txt",
+      "label": "human",
+      "source": "Original technical notes on databases (author-written for corpus).",
+      "notes": "HARD: technical human prose with jargon; even, explanatory tone.",
+      "hard_case": true
+    },
+    {
+      "file": "human_hard_esl.txt",
+      "label": "human",
+      "source": "Original ESL-style human writing (author-written for corpus).",
+      "notes": "HARD: non-native but genuinely human; simple grammar, sincere.",
+      "hard_case": true
+    },
+    {
+      "file": "human_hard_shortnote.txt",
+      "label": "human",
+      "source": "Original short human note (author-written for corpus).",
+      "notes": "HARD: very short human note; below Stage 3's word floor.",
+      "hard_case": true
+    },
+    {
+      "file": "human_hard_commitlog.txt",
+      "label": "human",
+      "source": "Original terse commit-message-style notes (author-written for corpus).",
+      "notes": "HARD: terse fragmented human dev notes; short, low variance.",
+      "hard_case": true
+    },
+    {
+      "file": "human_hard_recipe.txt",
+      "label": "human",
+      "source": "Original informal recipe writeup (author-written for corpus).",
+      "notes": "HARD: procedural human prose; imperative, list-ish but personal.",
+      "hard_case": true
+    },
+    {
+      "file": "ai_workplace.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Stock transitions, rule-of-three, hedging, uniform rhythm.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_technology.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Grandeur nouns, delve, tapestry, uniform sentences.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_wellness.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Hedging, filler, rule-of-three, smooth uniformity.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_education.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Pivotal/underscore/foster, structured, uniform.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_travel.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Vibrant tapestry, delve, beacon; travel puffery.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_finance.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Corporate hedging, comprehensive, robust, uniform.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_sustainability.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Testament, tapestry, underscore; climate cliches.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_marketing.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Cutting-edge, game-changing, seamless; hype.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_history.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Rich tapestry of history, testament, delve.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_leadership.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Empower, foster, unlock; leadership listicle prose.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_ai_ethics.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Nuanced, comprehensive, navigate complexities.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_productivity.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Streamline, optimize, unlock; productivity fluff.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_healthcare.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Revolutionize, holistic, comprehensive; medical hype.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_creativity.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Spark, ignite, tapestry; creativity cliches.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_remote_work.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Seamless, empower, foster; remote-work listicle.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_climate_tech.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Harness, pave the way, robust; cleantech hype.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_subtle_coffee.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "HARD: subtler AI sample, fewer banned words, still smooth/uniform.",
+      "hard_case": true
+    },
+    {
+      "file": "ai_subtle_gardening.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "HARD: subtler AI sample, informational, uniform cadence.",
+      "hard_case": true
+    },
+    {
+      "file": "ai_generic_advice.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Rule-of-three, hedging, generic self-help uniformity.",
+      "hard_case": false
+    },
+    {
+      "file": "ai_innovation.txt",
+      "label": "ai",
+      "source": "Author-written to mimic LLM prose (synthetic AI sample).",
+      "notes": "Delve, tapestry, pivotal, rule-of-three; innovation fluff.",
+      "hard_case": false
+    }
+  ]
+}

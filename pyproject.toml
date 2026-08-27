@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yanaaidetection"
+version = "0.1.0"
+description = "Offline, deterministic 3-stage detector that flags AI-written prose and reports a human-writing confidence percentage."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "YanaAIDetection" }]
+keywords = ["ai-detection", "text-analysis", "writing", "offline", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Text Processing :: Linguistic",
+    "Operating System :: OS Independent",
+]
+# Zero runtime dependencies — standard library only, fully offline and deterministic.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/urkoppan/YanaAIDetection"
+Repository = "https://github.com/urkoppan/YanaAIDetection"
+
+# Console entry point. cli.py is a top-level module at the repo root exposing `main() -> int`
+# (see cli.py), so the script target is `cli:main`. Installing the package puts a
+# `yanaaidetection` command on PATH that runs the 3-stage pipeline over a file or stdin.
+[project.scripts]
+yanaaidetection = "cli:main"
+
+[tool.setuptools]
+# The importable package plus the top-level cli module (which is not inside the package).
+packages = ["ai_detector"]
+py-modules = ["cli"]
+
+[tool.setuptools.package-data]
+# Ship the calibrated weights alongside the package so the tuned config travels with it.
+ai_detector = ["weights.json"]

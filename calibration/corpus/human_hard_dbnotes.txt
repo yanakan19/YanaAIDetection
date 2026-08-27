@@ -1,0 +1,6 @@
+We index the events table on (tenant_id, created_at) because almost every query filters
+by tenant and then sorts by time. The primary key stays on the surrogate id so foreign keys
+elsewhere do not have to carry a composite. The trade-off is that a full-table analytics scan
+gets no help from that index, but those run on the replica overnight, so it does not matter
+in practice. If we ever shard by tenant we can drop tenant_id from the index and save the
+space, though that is a long way off and not worth planning around yet.

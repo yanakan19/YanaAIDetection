@@ -27,7 +27,9 @@ def _report_to_dict(report) -> dict:
             "score": report.stage1.score,
             "summary": report.stage1.summary,
             "em_dash_per_100_words": report.stage1.em_dash_per_100_words,
+            "bold_run_count": report.stage1.bold_run_count,
             "hits": [asdict(h) for h in report.stage1.hits],
+            "dampening_notes": report.stage1.dampening_notes,
         },
         "stage2_soft": {
             "score": report.stage2.score,
@@ -35,6 +37,7 @@ def _report_to_dict(report) -> dict:
             "summary": report.stage2.summary,
             "findings": [asdict(f) for f in report.stage2.findings],
             "filler_hits": report.stage2.filler_hits,
+            "dampening_notes": report.stage2.dampening_notes,
         },
         "stage3_hard": {
             "score": report.stage3.score,
@@ -44,7 +47,10 @@ def _report_to_dict(report) -> dict:
             "conclusion": report.stage3.conclusion,
             "signals": [asdict(s) for s in report.stage3.signals],
             "caveats": report.stage3.caveats,
+            "dampening_notes": report.stage3.dampening_notes,
         },
+        "context": asdict(report.context) if report.context is not None else None,
+        "config": report.config,
         "combined_ai_score": report.combined_ai_score,
         "human_confidence_pct": report.human_confidence_pct,
         "band": report.band,
